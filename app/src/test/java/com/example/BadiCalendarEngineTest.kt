@@ -182,4 +182,27 @@ class BadiCalendarEngineTest {
         val fridayEvening = BadiCalendarEngine.gregorianToBadi(LocalDate.of(2026, 3, 27), time = LocalTime.of(23, 0), zoneId = ZoneId.of("Asia/Jerusalem"))
         assertEquals("Jalál", fridayEvening.weekdayInfo.transliteration)
     }
+
+    // Rows from the Bahá'í World Centre table "Badí' dates 172 to 221 BE"
+    // (French edition, 2014-12-11): the old table had 28 of 50 years wrong.
+    @Test
+    fun uhjTableMatchesWorldCentreTable() {
+        val rows = listOf(
+            // badiYear, Naw-Rúz (March day), Birth of the Báb
+            Triple(172, 21, LocalDate.of(2015, 11, 13)),
+            Triple(183, 21, LocalDate.of(2026, 11, 10)),
+            Triple(184, 21, LocalDate.of(2027, 10, 30)),
+            Triple(186, 20, LocalDate.of(2029, 11, 7)),
+            Triple(187, 20, LocalDate.of(2030, 10, 28)),
+            Triple(199, 20, LocalDate.of(2042, 10, 15)),
+            Triple(218, 20, LocalDate.of(2061, 10, 14)),
+            Triple(221, 20, LocalDate.of(2064, 11, 10)),
+        )
+        for ((badiYear, nawRuzDay, birthOfBab) in rows) {
+            assertEquals("Naw-Rúz $badiYear", LocalDate.of(badiYear + 1843, 3, nawRuzDay), BadiCalendarEngine.getNawRuzDate(badiYear))
+            val holyDays = BadiCalendarEngine.getAllHolyDaysForYear(badiYear).toMap()
+            assertEquals("Birth of the Báb $badiYear", birthOfBab, holyDays[com.example.badi.BadiHolyDay.BIRTH_OF_THE_BAB])
+            assertEquals("Birth of Bahá'u'lláh $badiYear", birthOfBab.plusDays(1), holyDays[com.example.badi.BadiHolyDay.BIRTH_OF_BAHAULLAH])
+        }
+    }
 }

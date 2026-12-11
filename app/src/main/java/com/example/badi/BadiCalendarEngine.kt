@@ -34,56 +34,56 @@ object BadiCalendarEngine {
     )
 
     private val UHJ_TABLE: Map<Int, UhjYearData> = mapOf(
-        172 to UhjYearData(21, 4, 10, 14), // 2015-2016
-        173 to UhjYearData(20, 4, 11, 1),  // 2016-2017
+        172 to UhjYearData(21, 4, 11, 13), // 2015-2016
+        173 to UhjYearData(20, 4, 11, 1), // 2016-2017
         174 to UhjYearData(20, 5, 10, 21), // 2017-2018 (Bicentenary of Bahá'u'lláh)
-        175 to UhjYearData(21, 4, 11, 9),  // 2018-2019
+        175 to UhjYearData(21, 4, 11, 9), // 2018-2019
         176 to UhjYearData(21, 4, 10, 29), // 2019-2020 (Bicentenary of the Báb)
         177 to UhjYearData(20, 4, 10, 18), // 2020-2021
-        178 to UhjYearData(20, 5, 11, 6),  // 2021-2022
+        178 to UhjYearData(20, 5, 11, 6), // 2021-2022
         179 to UhjYearData(21, 4, 10, 26), // 2022-2023
         180 to UhjYearData(21, 4, 10, 16), // 2023-2024
-        181 to UhjYearData(20, 4, 11, 2),  // 2024-2025
+        181 to UhjYearData(20, 4, 11, 2), // 2024-2025
         182 to UhjYearData(20, 5, 10, 22), // 2025-2026
         183 to UhjYearData(21, 4, 11, 10), // 2026-2027
-        184 to UhjYearData(21, 4, 10, 31), // 2027-2028
+        184 to UhjYearData(21, 4, 10, 30), // 2027-2028
         185 to UhjYearData(20, 4, 10, 19), // 2028-2029
-        186 to UhjYearData(20, 5, 11, 8),  // 2029-2030
-        187 to UhjYearData(21, 4, 10, 28), // 2030-2031
-        188 to UhjYearData(21, 4, 10, 18), // 2031-2032
-        189 to UhjYearData(20, 4, 11, 5),  // 2032-2033
-        190 to UhjYearData(20, 5, 10, 25), // 2033-2034
-        191 to UhjYearData(21, 4, 11, 12), // 2034-2035
-        192 to UhjYearData(21, 4, 11, 1),  // 2035-2036
+        186 to UhjYearData(20, 4, 11, 7), // 2029-2030
+        187 to UhjYearData(20, 5, 10, 28), // 2030-2031
+        188 to UhjYearData(21, 4, 10, 17), // 2031-2032
+        189 to UhjYearData(20, 4, 11, 4), // 2032-2033
+        190 to UhjYearData(20, 4, 10, 24), // 2033-2034
+        191 to UhjYearData(20, 5, 11, 12), // 2034-2035
+        192 to UhjYearData(21, 4, 11, 1), // 2035-2036
         193 to UhjYearData(20, 4, 10, 20), // 2036-2037
-        194 to UhjYearData(20, 5, 11, 9),  // 2037-2038
-        195 to UhjYearData(21, 4, 10, 29), // 2038-2039
+        194 to UhjYearData(20, 4, 11, 8), // 2037-2038
+        195 to UhjYearData(20, 5, 10, 29), // 2038-2039
         196 to UhjYearData(21, 4, 10, 19), // 2039-2040
-        197 to UhjYearData(20, 4, 11, 6),  // 2040-2041
-        198 to UhjYearData(20, 5, 10, 26), // 2041-2042
-        199 to UhjYearData(21, 4, 11, 15), // 2042-2043
-        200 to UhjYearData(21, 4, 11, 3),  // 2043-2044
-        201 to UhjYearData(20, 4, 10, 23), // 2044-2045
-        202 to UhjYearData(20, 5, 11, 11), // 2045-2046
-        203 to UhjYearData(21, 4, 10, 31), // 2046-2047
+        197 to UhjYearData(20, 4, 11, 6), // 2040-2041
+        198 to UhjYearData(20, 4, 10, 26), // 2041-2042
+        199 to UhjYearData(20, 5, 10, 15), // 2042-2043
+        200 to UhjYearData(21, 4, 11, 3), // 2043-2044
+        201 to UhjYearData(20, 4, 10, 22), // 2044-2045
+        202 to UhjYearData(20, 4, 11, 10), // 2045-2046
+        203 to UhjYearData(20, 5, 10, 30), // 2046-2047
         204 to UhjYearData(21, 4, 10, 20), // 2047-2048
-        205 to UhjYearData(20, 4, 11, 8),  // 2048-2049
-        206 to UhjYearData(20, 5, 10, 28), // 2049-2050
-        207 to UhjYearData(21, 4, 10, 17), // 2050-2051
-        208 to UhjYearData(21, 4, 11, 5),  // 2051-2052
+        205 to UhjYearData(20, 4, 11, 7), // 2048-2049
+        206 to UhjYearData(20, 4, 10, 28), // 2049-2050
+        207 to UhjYearData(20, 5, 10, 17), // 2050-2051
+        208 to UhjYearData(21, 4, 11, 5), // 2051-2052
         209 to UhjYearData(20, 4, 10, 24), // 2052-2053
-        210 to UhjYearData(20, 5, 11, 13), // 2053-2054
-        211 to UhjYearData(21, 4, 11, 2),  // 2054-2055
-        212 to UhjYearData(21, 4, 10, 22), // 2055-2056
-        213 to UhjYearData(20, 4, 11, 10), // 2056-2057
-        214 to UhjYearData(20, 5, 10, 30), // 2057-2058
-        215 to UhjYearData(21, 4, 10, 19), // 2058-2059
-        216 to UhjYearData(21, 4, 11, 7),  // 2059-2060
-        217 to UhjYearData(20, 4, 10, 26), // 2060-2061
-        218 to UhjYearData(20, 5, 11, 15), // 2061-2062
-        219 to UhjYearData(21, 4, 11, 4),  // 2062-2063
-        220 to UhjYearData(21, 4, 10, 24), // 2063-2064
-        221 to UhjYearData(20, 5, 11, 12)  // 2064-2065
+        210 to UhjYearData(20, 4, 11, 11), // 2053-2054
+        211 to UhjYearData(20, 5, 11, 1), // 2054-2055
+        212 to UhjYearData(21, 4, 10, 21), // 2055-2056
+        213 to UhjYearData(20, 4, 11, 8), // 2056-2057
+        214 to UhjYearData(20, 4, 10, 29), // 2057-2058
+        215 to UhjYearData(20, 4, 10, 18), // 2058-2059
+        216 to UhjYearData(20, 5, 11, 6), // 2059-2060
+        217 to UhjYearData(20, 4, 10, 25), // 2060-2061
+        218 to UhjYearData(20, 4, 10, 14), // 2061-2062
+        219 to UhjYearData(20, 4, 11, 2), // 2062-2063
+        220 to UhjYearData(20, 5, 10, 23), // 2063-2064
+        221 to UhjYearData(20, 4, 11, 10) // 2064-2065
     )
 
     /**
