@@ -205,4 +205,22 @@ class BadiCalendarEngineTest {
             assertEquals("Birth of Bahá'u'lláh $badiYear", birthOfBab.plusDays(1), holyDays[com.example.badi.BadiHolyDay.BIRTH_OF_BAHAULLAH])
         }
     }
+
+    // Past the World Centre table (221 B.E.) Naw-Rúz comes from bahaibot's
+    // table, not a leap-year guess (which said 21 March for 2065–2067).
+    @Test
+    fun nawRuzAfterTableFollowsBahaibot() {
+        assertEquals(LocalDate.of(2065, 3, 20), BadiCalendarEngine.getNawRuzDate(222))
+        assertEquals(LocalDate.of(2067, 3, 20), BadiCalendarEngine.getNawRuzDate(224))
+        assertEquals(LocalDate.of(2092, 3, 19), BadiCalendarEngine.getNawRuzDate(249))
+        assertEquals(LocalDate.of(2014, 3, 21), BadiCalendarEngine.getNawRuzDate(171))
+        for (badiYear in 1..999) {
+            val length = BadiCalendarEngine.getAyyamIHaLength(badiYear)
+            val days = ChronoUnit.DAYS.between(
+                BadiCalendarEngine.getNawRuzDate(badiYear),
+                BadiCalendarEngine.getNawRuzDate(badiYear + 1)
+            )
+            assertEquals("year $badiYear", days, 361L + length)
+        }
+    }
 }

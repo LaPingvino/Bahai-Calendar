@@ -14,10 +14,10 @@ android {
   defaultConfig {
     val resolvedVersionCode = providers.environmentVariable("VERSION_CODE").orNull?.toIntOrNull()
       ?: providers.gradleProperty("versionCode").orNull?.toIntOrNull()
-      ?: 3
+      ?: 4
     val resolvedVersionName = providers.environmentVariable("VERSION_NAME").orNull?.takeIf { it.isNotBlank() }
       ?: providers.gradleProperty("versionName").orNull?.takeIf { it.isNotBlank() }
-      ?: "1.0.2"
+      ?: "1.0.3"
 
     applicationId = "eu.kiefte.bahaicalendar"
     minSdk = 24

@@ -92,7 +92,12 @@ object BadiCalendarEngine {
     fun getNawRuzDate(badiYear: Int): LocalDate {
         val gregorianYear = badiYear + 1843
         val uhj = UHJ_TABLE[badiYear]
-        val day = uhj?.nawRuzDay ?: if (LocalDate.of(gregorianYear, 1, 1).isLeapYear) 20 else 21
+        // The World Centre table first, then bahaibot's table (1844–2843);
+        // a leap-year guess is wrong in about half the years, so it is only
+        // the last resort past 2843.
+        val day = uhj?.nawRuzDay
+            ?: NawRuzTable.marchDay(gregorianYear)
+            ?: if (LocalDate.of(gregorianYear, 1, 1).isLeapYear) 20 else 21
         return LocalDate.of(gregorianYear, 3, day)
     }
 
